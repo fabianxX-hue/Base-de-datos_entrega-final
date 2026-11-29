@@ -1,0 +1,894 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/19/2026 3:51:22 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-L2H59RE"
+  DTS:CreatorName="DESKTOP-L2H59RE\ADM"
+  DTS:DelayValidation="True"
+  DTS:DTSID="{618A7F89-E51D-4612-91E7-F3C8143925BF}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="10250"
+  DTS:ObjectName="02_Fact_Movimientos"
+  DTS:PackageType="5"
+  DTS:VersionBuild="12"
+  DTS:VersionGUID="{F33B0834-2FD5-4F96-955D-4974BFA27825}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{6B862A9C-E26C-433B-BC85-81E69C541321}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="FilasCargadas">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{1D400398-32E7-4563-A55E-9DC2662824C9}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="UltimoMovId">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Extraer a Staging"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{DF94A529-88E7-4B73-88B1-E5D8006ADE0B}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Extraer a Staging"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT - Extraer a Staging\DST - stg_Movimiento"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="DST - stg_Movimiento"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[stg_Movimiento]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automáticamente en el destino. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrán NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrán sus valores predeterminados insertados en el destino. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rápida. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuándo se emiten confirmaciones durante la inserción de datos. El valor 0 especifica que se emitirá una confirmación al final de la inserción de datos. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Extraer a Staging\DST - stg_Movimiento.Connections[OleDbConnection]"
+                  connectionManagerID="{7FB9C9E1-7C39-4A73-9C8D-F6C969B7AD91}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[DESKTOP-L2H59RE.WEYSLAB_DWH]"
+                  description="La conexión de tiempo de ejecución OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Extraer a Staging\DST - stg_Movimiento.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Extraer a Staging\DST - stg_Movimiento.Inputs[Entrada de destino de OLE DB].Columns[mov_id]"
+                      cachedDataType="i4"
+                      cachedName="mov_id"
+                      externalMetadataColumnId="Package\DFT - Extraer a Staging\DST - stg_Movimiento.Inputs[Entrada de destino de OLE DB].ExternalColumns[mov_id]"
+                      lineageId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].Columns[mov_id]" />
+                    <inputColumn
+                      refId="Package\DFT - Extraer a Staging\DST - stg_Movimiento.Inputs[Entrada de destino de OLE DB].Columns[fecha_mov]"
+                      cachedDataType="dbDate"
+                      cachedName="fecha_mov"
+                      externalMetadataColumnId="Package\DFT - Extraer a Staging\DST - stg_Movimiento.Inputs[Entrada de destino de OLE DB].ExternalColumns[fecha_mov]"
+                      lineageId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].Columns[fecha_mov]" />
+                    <inputColumn
+                      refId="Package\DFT - Extraer a Staging\DST - stg_Movimiento.Inputs[Entrada de destino de OLE DB].Columns[sede_id]"
+                      cachedDataType="i4"
+                      cachedName="sede_id"
+                      externalMetadataColumnId="Package\DFT - Extraer a Staging\DST - stg_Movimiento.Inputs[Entrada de destino de OLE DB].ExternalColumns[sede_id]"
+                      lineageId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].Columns[sede_id]" />
+                    <inputColumn
+                      refId="Package\DFT - Extraer a Staging\DST - stg_Movimiento.Inputs[Entrada de destino de OLE DB].Columns[lote_id]"
+                      cachedDataType="i4"
+                      cachedName="lote_id"
+                      externalMetadataColumnId="Package\DFT - Extraer a Staging\DST - stg_Movimiento.Inputs[Entrada de destino de OLE DB].ExternalColumns[lote_id]"
+                      lineageId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].Columns[lote_id]" />
+                    <inputColumn
+                      refId="Package\DFT - Extraer a Staging\DST - stg_Movimiento.Inputs[Entrada de destino de OLE DB].Columns[insumo_id]"
+                      cachedDataType="i4"
+                      cachedName="insumo_id"
+                      externalMetadataColumnId="Package\DFT - Extraer a Staging\DST - stg_Movimiento.Inputs[Entrada de destino de OLE DB].ExternalColumns[insumo_id]"
+                      lineageId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].Columns[insumo_id]" />
+                    <inputColumn
+                      refId="Package\DFT - Extraer a Staging\DST - stg_Movimiento.Inputs[Entrada de destino de OLE DB].Columns[tipo]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="tipo"
+                      externalMetadataColumnId="Package\DFT - Extraer a Staging\DST - stg_Movimiento.Inputs[Entrada de destino de OLE DB].ExternalColumns[tipo]"
+                      lineageId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].Columns[tipo]" />
+                    <inputColumn
+                      refId="Package\DFT - Extraer a Staging\DST - stg_Movimiento.Inputs[Entrada de destino de OLE DB].Columns[cantidad]"
+                      cachedDataType="i4"
+                      cachedName="cantidad"
+                      externalMetadataColumnId="Package\DFT - Extraer a Staging\DST - stg_Movimiento.Inputs[Entrada de destino de OLE DB].ExternalColumns[cantidad]"
+                      lineageId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].Columns[cantidad]" />
+                    <inputColumn
+                      refId="Package\DFT - Extraer a Staging\DST - stg_Movimiento.Inputs[Entrada de destino de OLE DB].Columns[costo_unitario]"
+                      cachedDataType="numeric"
+                      cachedName="costo_unitario"
+                      cachedPrecision="12"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\DFT - Extraer a Staging\DST - stg_Movimiento.Inputs[Entrada de destino de OLE DB].ExternalColumns[costo_unitario]"
+                      lineageId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].Columns[costo_unitario]" />
+                    <inputColumn
+                      refId="Package\DFT - Extraer a Staging\DST - stg_Movimiento.Inputs[Entrada de destino de OLE DB].Columns[codigo_usuario]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="codigo_usuario"
+                      externalMetadataColumnId="Package\DFT - Extraer a Staging\DST - stg_Movimiento.Inputs[Entrada de destino de OLE DB].ExternalColumns[codigo_usuario]"
+                      lineageId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].Columns[codigo_usuario]" />
+                    <inputColumn
+                      refId="Package\DFT - Extraer a Staging\DST - stg_Movimiento.Inputs[Entrada de destino de OLE DB].Columns[cumple_fefo]"
+                      cachedDataType="i4"
+                      cachedName="cumple_fefo"
+                      externalMetadataColumnId="Package\DFT - Extraer a Staging\DST - stg_Movimiento.Inputs[Entrada de destino de OLE DB].ExternalColumns[cumple_fefo]"
+                      lineageId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].Columns[cumple_fefo]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer a Staging\DST - stg_Movimiento.Inputs[Entrada de destino de OLE DB].ExternalColumns[mov_id]"
+                      dataType="i4"
+                      name="mov_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer a Staging\DST - stg_Movimiento.Inputs[Entrada de destino de OLE DB].ExternalColumns[fecha_mov]"
+                      dataType="dbDate"
+                      name="fecha_mov" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer a Staging\DST - stg_Movimiento.Inputs[Entrada de destino de OLE DB].ExternalColumns[sede_id]"
+                      dataType="i4"
+                      name="sede_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer a Staging\DST - stg_Movimiento.Inputs[Entrada de destino de OLE DB].ExternalColumns[lote_id]"
+                      dataType="i4"
+                      name="lote_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer a Staging\DST - stg_Movimiento.Inputs[Entrada de destino de OLE DB].ExternalColumns[insumo_id]"
+                      dataType="i4"
+                      name="insumo_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer a Staging\DST - stg_Movimiento.Inputs[Entrada de destino de OLE DB].ExternalColumns[tipo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="tipo" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer a Staging\DST - stg_Movimiento.Inputs[Entrada de destino de OLE DB].ExternalColumns[cantidad]"
+                      dataType="i4"
+                      name="cantidad" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer a Staging\DST - stg_Movimiento.Inputs[Entrada de destino de OLE DB].ExternalColumns[costo_unitario]"
+                      dataType="numeric"
+                      name="costo_unitario"
+                      precision="12"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer a Staging\DST - stg_Movimiento.Inputs[Entrada de destino de OLE DB].ExternalColumns[codigo_usuario]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="codigo_usuario" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer a Staging\DST - stg_Movimiento.Inputs[Entrada de destino de OLE DB].ExternalColumns[cumple_fefo]"
+                      dataType="i4"
+                      name="cumple_fefo" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Extraer a Staging\DST - stg_Movimiento.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\DFT - Extraer a Staging\DST - stg_Movimiento.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Extraer a Staging\DST - stg_Movimiento.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Extraer a Staging\DST - stg_Movimiento.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer a Staging\DST - stg_Movimiento.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Extraer a Staging\DST - stg_Movimiento.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Extraer a Staging\RC - Contar Filas"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Recuento de filas;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;0"
+              description="Cuenta las filas a medida que pasan por un flujo de datos. Por ejemplo, se usa el número de filas procesadas para determinar si deben o no realizarse operaciones de limpieza o actualizar el texto de un mensaje de correo electrónico para comunicar el estado de procesamiento."
+              name="RC - Contar Filas">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el recuento de filas."
+                  name="VariableName">User::FilasCargadas</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT - Extraer a Staging\RC - Contar Filas.Inputs[Entrada de Recuento de filas 1]"
+                  hasSideEffects="true"
+                  name="Entrada de Recuento de filas 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Extraer a Staging\RC - Contar Filas.Outputs[Salida de Recuento de filas 1]"
+                  name="Salida de Recuento de filas 1"
+                  synchronousInputId="Package\DFT - Extraer a Staging\RC - Contar Filas.Inputs[Entrada de Recuento de filas 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="SRC - Movimientos Nuevos"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT m.mov_id, m.fecha_mov, m.sede_id, m.lote_id, l.insumo_id, m.tipo, m.cantidad, m.costo_unitario, u.codigo_usuario, m.cumple_fefo FROM dbo.movimiento m INNER JOIN dbo.lote l ON m.lote_id = l.lote_id LEFT JOIN dbo.usuario u ON m.usuario_id = u.usuario_id WHERE m.mov_id &gt; ?</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parámetros del comando SQL y las variables."
+                  name="ParameterMapping">"User::UltimoMovId:Input",{1D400398-32E7-4563-A55E-9DC2662824C9};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Connections[OleDbConnection]"
+                  connectionManagerID="{D188C4F9-A69A-4CF8-96AE-BA468882F7EF}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[DESKTOP-L2H59RE.WEYSLAB_OLTP]"
+                  description="La conexión de tiempo de ejecución OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].Columns[mov_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].ExternalColumns[mov_id]"
+                      lineageId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].Columns[mov_id]"
+                      name="mov_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].Columns[fecha_mov]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].ExternalColumns[fecha_mov]"
+                      lineageId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].Columns[fecha_mov]"
+                      name="fecha_mov"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].Columns[sede_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].ExternalColumns[sede_id]"
+                      lineageId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].Columns[sede_id]"
+                      name="sede_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].Columns[lote_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].ExternalColumns[lote_id]"
+                      lineageId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].Columns[lote_id]"
+                      name="lote_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].Columns[insumo_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].ExternalColumns[insumo_id]"
+                      lineageId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].Columns[insumo_id]"
+                      name="insumo_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].Columns[tipo]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].ExternalColumns[tipo]"
+                      length="20"
+                      lineageId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].Columns[tipo]"
+                      name="tipo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].Columns[cantidad]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].ExternalColumns[cantidad]"
+                      lineageId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].Columns[cantidad]"
+                      name="cantidad"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].Columns[costo_unitario]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].ExternalColumns[costo_unitario]"
+                      lineageId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].Columns[costo_unitario]"
+                      name="costo_unitario"
+                      precision="12"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].Columns[codigo_usuario]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].ExternalColumns[codigo_usuario]"
+                      length="50"
+                      lineageId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].Columns[codigo_usuario]"
+                      name="codigo_usuario"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].Columns[cumple_fefo]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].ExternalColumns[cumple_fefo]"
+                      lineageId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].Columns[cumple_fefo]"
+                      name="cumple_fefo"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].ExternalColumns[mov_id]"
+                      dataType="i4"
+                      name="mov_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].ExternalColumns[fecha_mov]"
+                      dataType="dbDate"
+                      name="fecha_mov" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].ExternalColumns[sede_id]"
+                      dataType="i4"
+                      name="sede_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].ExternalColumns[lote_id]"
+                      dataType="i4"
+                      name="lote_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].ExternalColumns[insumo_id]"
+                      dataType="i4"
+                      name="insumo_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].ExternalColumns[tipo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="tipo" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].ExternalColumns[cantidad]"
+                      dataType="i4"
+                      name="cantidad" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].ExternalColumns[costo_unitario]"
+                      dataType="numeric"
+                      name="costo_unitario"
+                      precision="12"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].ExternalColumns[codigo_usuario]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="codigo_usuario" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB].ExternalColumns[cumple_fefo]"
+                      dataType="i4"
+                      name="cumple_fefo" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de error de origen de OLE DB].Columns[mov_id]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de error de origen de OLE DB].Columns[mov_id]"
+                      name="mov_id" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de error de origen de OLE DB].Columns[fecha_mov]"
+                      dataType="dbDate"
+                      lineageId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de error de origen de OLE DB].Columns[fecha_mov]"
+                      name="fecha_mov" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de error de origen de OLE DB].Columns[sede_id]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de error de origen de OLE DB].Columns[sede_id]"
+                      name="sede_id" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de error de origen de OLE DB].Columns[lote_id]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de error de origen de OLE DB].Columns[lote_id]"
+                      name="lote_id" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de error de origen de OLE DB].Columns[insumo_id]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de error de origen de OLE DB].Columns[insumo_id]"
+                      name="insumo_id" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de error de origen de OLE DB].Columns[tipo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de error de origen de OLE DB].Columns[tipo]"
+                      name="tipo" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de error de origen de OLE DB].Columns[cantidad]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de error de origen de OLE DB].Columns[cantidad]"
+                      name="cantidad" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de error de origen de OLE DB].Columns[costo_unitario]"
+                      dataType="numeric"
+                      lineageId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de error de origen de OLE DB].Columns[costo_unitario]"
+                      name="costo_unitario"
+                      precision="12"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de error de origen de OLE DB].Columns[codigo_usuario]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de error de origen de OLE DB].Columns[codigo_usuario]"
+                      name="codigo_usuario" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de error de origen de OLE DB].Columns[cumple_fefo]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de error de origen de OLE DB].Columns[cumple_fefo]"
+                      name="cumple_fefo" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT - Extraer a Staging.Paths[Salida de origen de OLE DB]"
+              endId="Package\DFT - Extraer a Staging\RC - Contar Filas.Inputs[Entrada de Recuento de filas 1]"
+              name="Salida de origen de OLE DB"
+              startId="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos.Outputs[Salida de origen de OLE DB]" />
+            <path
+              refId="Package\DFT - Extraer a Staging.Paths[Salida de Recuento de filas 1]"
+              endId="Package\DFT - Extraer a Staging\DST - stg_Movimiento.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de Recuento de filas 1"
+              startId="Package\DFT - Extraer a Staging\RC - Contar Filas.Outputs[Salida de Recuento de filas 1]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Cargar Fact y Actualizar Marca"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{27650D1B-3862-45E1-B62E-56CC949DD5B2}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Cargar Fact y Actualizar Marca"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{7FB9C9E1-7C39-4A73-9C8D-F6C969B7AD91}"
+          SQLTask:SqlStatementSource="INSERT INTO dbo.Fact_Movimientos_Inventario (&#xA;    mov_id,&#xA;    fecha_sk,&#xA;    sede_sk,&#xA;    insumo_sk,&#xA;    lote_sk,&#xA;    tipo,&#xA;    usuario_hash,&#xA;    cantidad,&#xA;    cantidad_firmada,&#xA;    costo_total,&#xA;    cumple_fefo&#xA;)&#xA;SELECT &#xA;    s.mov_id,&#xA;    CAST(CONVERT(VARCHAR(8), s.fecha_mov, 112) AS INT) AS fecha_sk,&#xA;    ds.sede_sk,&#xA;    di.insumo_sk,&#xA;    dl.lote_sk,&#xA;    s.tipo,&#xA;    CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', ISNULL(s.codigo_usuario, 'SISTEMA')), 2) AS usuario_hash,&#xA;    s.cantidad,&#xA;    CASE &#xA;        WHEN s.tipo IN ('CONSUMO', 'MERMA', 'AJUSTE_NEG', 'TRANSF_SALIDA') THEN -s.cantidad &#xA;        ELSE s.cantidad &#xA;    END AS cantidad_firmada,&#xA;    CAST(s.cantidad * ISNULL(s.costo_unitario, di.costo_unitario) AS DECIMAL(12,2)) AS costo_total,&#xA;    ISNULL(s.cumple_fefo, 0) AS cumple_fefo&#xA;FROM dbo.stg_Movimiento s&#xA;INNER JOIN dbo.Dim_Sede ds &#xA;    ON s.sede_id = ds.sede_id&#xA;INNER JOIN dbo.Dim_Lote_Vencimiento dl &#xA;    ON s.lote_id = dl.lote_id&#xA;INNER JOIN dbo.Dim_Insumo di &#xA;    ON s.insumo_id = di.insumo_id &#xA;    AND s.fecha_mov &gt;= di.vigente_desde &#xA;    AND s.fecha_mov &lt;= ISNULL(di.vigente_hasta, '9999-12-31');&#xA;&#xA;-- 2. Actualizar la marca de agua con el último mov_id cargado&#xA;UPDATE dbo.etl_Marca_Agua&#xA;SET ultimo_valor = (SELECT ISNULL(MAX(mov_id), ultimo_valor) FROM dbo.Fact_Movimientos_Inventario),&#xA;    actualizado_en = GETDATE()&#xA;WHERE tabla = 'Fact_Movimientos_Inventario';&#xA;&#xA;-- 3. Registrar la auditoría en etl_Reconciliacion&#xA;INSERT INTO dbo.etl_Reconciliacion (&#xA;    ejecutado_en,&#xA;    entidad,&#xA;    filas_origen,&#xA;    filas_destino,&#xA;    suma_origen,&#xA;    suma_destino&#xA;)&#xA;SELECT &#xA;    GETDATE(),&#xA;    'movimientos',&#xA;    (SELECT COUNT(*) FROM WEYSLAB_OLTP.dbo.movimiento),&#xA;    (SELECT COUNT(*) FROM dbo.Fact_Movimientos_Inventario),&#xA;    (SELECT ISNULL(SUM(cantidad), 0) FROM WEYSLAB_OLTP.dbo.movimiento),&#xA;    (SELECT ISNULL(SUM(cantidad), 0) FROM dbo.Fact_Movimientos_Inventario);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Leer Marca Agua"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{889F0C01-C52A-4162-BEAB-847E72465B58}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Leer Marca Agua"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{7FB9C9E1-7C39-4A73-9C8D-F6C969B7AD91}"
+          SQLTask:SqlStatementSource="SELECT ultimo_valor FROM dbo.etl_Marca_Agua WHERE tabla = 'Fact_Movimientos_Inventario';"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="ultimo_valor"
+            SQLTask:DtsVariableName="User::UltimoMovId" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Limpiar Staging"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{51317FCD-9DFF-4456-BAE0-BB73CEC2949C}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Limpiar Staging"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{7FB9C9E1-7C39-4A73-9C8D-F6C969B7AD91}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE dbo.stg_Movimiento;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción]"
+      DTS:CreationName=""
+      DTS:DTSID="{D153510A-9738-4ACB-AF60-79B6457E6622}"
+      DTS:From="Package\SQL - Limpiar Staging"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción"
+      DTS:To="Package\SQL - Leer Marca Agua" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{85C5AC34-4F54-4C25-8A9B-3AB90F892377}"
+      DTS:From="Package\SQL - Leer Marca Agua"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 1"
+      DTS:To="Package\DFT - Extraer a Staging" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{06480991-8FA3-4AB5-8318-7661DBB1EFBE}"
+      DTS:From="Package\DFT - Extraer a Staging"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 2"
+      DTS:To="Package\SQL - Cargar Fact y Actualizar Marca" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Esta sección CDATA contiene la información de diseño del paquete. Esta sección incluye información como, por ejemplo, las coordenadas (x,y), el ancho y el alto.-->
+<!--Si edita manualmente esta sección y comete un error, puede eliminarlo. -->
+<!--El paquete podrá cargarse normalmente, pero se perderá la información de diseño anterior y el diseñador reorganizará los elementos automáticamente en la superficie de diseño.-->
+<Objects
+  Version="8">
+  <!--Cada uno de los nodos siguientes contiene propiedades que no afectan al comportamiento en tiempo de ejecución.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="195,42"
+          Id="Package\DFT - Extraer a Staging"
+          TopLeft="178,359" />
+        <NodeLayout
+          Size="262,42"
+          Id="Package\SQL - Cargar Fact y Actualizar Marca"
+          TopLeft="179,459" />
+        <NodeLayout
+          Size="195,45"
+          Id="Package\SQL - Leer Marca Agua"
+          TopLeft="162,249" />
+        <NodeLayout
+          Size="187,42"
+          Id="Package\SQL - Limpiar Staging"
+          TopLeft="164,150" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción]"
+          TopLeft="258.5,192">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,57"
+              Start="0,0"
+              End="0,49.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,49.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 1]"
+          TopLeft="259.5,294">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="16,65"
+              Start="0,0"
+              End="16,57.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,28.5"
+                    Point2="0,32.5"
+                    Point3="4,32.5" />
+                  <mssgle:LineSegment
+                    End="12,32.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="12,32.5"
+                    Point2="16,32.5"
+                    Point3="16,36.5" />
+                  <mssgle:LineSegment
+                    End="16,57.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 2]"
+          TopLeft="275.5,401">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="34.5,58"
+              Start="0,0"
+              End="34.5,50.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,25"
+                    Point2="0,29"
+                    Point3="4,29" />
+                  <mssgle:LineSegment
+                    End="30.5,29" />
+                  <mssgle:CubicBezierSegment
+                    Point1="30.5,29"
+                    Point2="34.5,29"
+                    Point3="34.5,33" />
+                  <mssgle:LineSegment
+                    End="34.5,50.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT - Extraer a Staging">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="164,42"
+          Id="Package\DFT - Extraer a Staging\RC - Contar Filas"
+          TopLeft="200,207" />
+        <NodeLayout
+          Size="188,42"
+          Id="Package\DFT - Extraer a Staging\DST - stg_Movimiento"
+          TopLeft="183,310" />
+        <NodeLayout
+          Size="214,42"
+          Id="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos"
+          TopLeft="172,98" />
+        <EdgeLayout
+          Id="Package\DFT - Extraer a Staging.Paths[Salida de Recuento de filas 1]"
+          TopLeft="279.5,249">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,61"
+              Start="0,0"
+              End="0,53.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,53.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-13.73359375,21.85107421875,27.4671875,9.7978515625"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT - Extraer a Staging.Paths[Salida de origen de OLE DB]"
+          TopLeft="280.5,140">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,67"
+              Start="0,0"
+              End="0,59.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,59.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-13.73359375,24.85107421875,27.4671875,9.7978515625"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Extraer a Staging\DST - stg_Movimiento">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Extraer a Staging\SRC - Movimientos Nuevos">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

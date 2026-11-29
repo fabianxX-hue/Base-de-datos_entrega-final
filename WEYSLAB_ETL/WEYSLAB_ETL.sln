@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36603.0 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{C9674DCB-5085-4A16-B785-4C70DD1589BD}") = "WEYSLAB_ETL", "WEYSLAB_ETL.dtproj", "{FE1F166A-2863-9B0C-10D0-9EC7BB2CE84B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Development|Default = Development|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{FE1F166A-2863-9B0C-10D0-9EC7BB2CE84B}.Development|Default.ActiveCfg = Development
+		{FE1F166A-2863-9B0C-10D0-9EC7BB2CE84B}.Development|Default.Build.0 = Development
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {2D2D7C37-8BA9-4B94-A73F-C1EE5818132A}
+	EndGlobalSection
+EndGlobal

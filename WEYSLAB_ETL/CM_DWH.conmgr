@@ -1,0 +1,12 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="DESKTOP-L2H59RE.WEYSLAB_DWH"
+  DTS:DTSID="{7FB9C9E1-7C39-4A73-9C8D-F6C969B7AD91}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=DESKTOP-L2H59RE;User ID=;Initial Catalog=WEYSLAB_DWH;Provider=MSOLEDBSQL.1;Persist Security Info=False;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-WEYSLAB_ETL-{7FB9C9E1-7C39-4A73-9C8D-F6C969B7AD91}DESKTOP-L2H59RE.WEYSLAB_DWH;Initial File Name=;Server SPN=;Authentication=;Access Token=;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

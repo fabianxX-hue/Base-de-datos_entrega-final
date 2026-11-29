@@ -1,0 +1,1446 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/19/2026 3:51:43 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-L2H59RE"
+  DTS:CreatorName="DESKTOP-L2H59RE\ADM"
+  DTS:DTSID="{F4110B5D-5F16-4D41-80F9-96BD03BE9FAE}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="10250"
+  DTS:ObjectName="03_Fact_Compras"
+  DTS:PackageType="5"
+  DTS:VersionBuild="13"
+  DTS:VersionGUID="{52762518-0BCB-4575-8A4C-D72AC1627B37}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{8B2FD03B-163B-4D3D-A08F-62270DDE2158}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="FilasCargadas">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{B5560E82-85E9-4A3F-B728-D94A6EABCC62}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="&quot;SELECT oc_id, CAST(CONVERT(VARCHAR(8), fecha_emision, 112) AS INT) AS fecha_emision_sk, sede_id, proveedor_id, insumo_id, cantidad, DATEDIFF(DAY, fecha_emision, fecha_recepcion) AS dias_entrega, CASE WHEN DATEDIFF(DAY, fecha_prometida, fecha_recepcion) &gt; 0 THEN DATEDIFF(DAY, fecha_prometida, fecha_recepcion) ELSE 0 END AS dias_retraso, CASE WHEN fecha_recepcion &lt;= fecha_prometida THEN 1 ELSE 0 END AS a_tiempo FROM dbo.orden_compra WHERE fecha_recepcion IS NOT NULL AND oc_id &gt; &quot; + (DT_WSTR, 12) @[User::UltimaOC]"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="QueryCompras">
+      <DTS:VariableValue
+        DTS:DataType="8">SELECT oc_id, CAST(CONVERT(VARCHAR(8), fecha_emision, 112) AS INT) AS fecha_emision_sk, sede_id, proveedor_id, insumo_id, cantidad, DATEDIFF(DAY, fecha_emision, fecha_recepcion) AS dias_entrega, CASE WHEN DATEDIFF(DAY, fecha_prometida, fecha_recepcion) &gt; 0 THEN DATEDIFF(DAY, fecha_prometida, fecha_recepcion) ELSE 0 END AS dias_retraso, CASE WHEN fecha_recepcion &lt;= fecha_prometida THEN 1 ELSE 0 END AS a_tiempo FROM dbo.orden_compra WHERE fecha_recepcion IS NOT NULL AND oc_id &gt; 0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{1C0C6551-6640-4DF5-889E-BF4CBF5E1CE5}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="UltimaOC">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Cargar Fact_Compras"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{938EAB0B-7278-4108-AED2-A3E1DF92E151}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Cargar Fact_Compras"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT - Cargar Fact_Compras\DST - Fact_Compras"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="DST - Fact_Compras"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[Fact_Compras]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automáticamente en el destino. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrán NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrán sus valores predeterminados insertados en el destino. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rápida. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuándo se emiten confirmaciones durante la inserción de datos. El valor 0 especifica que se emitirá una confirmación al final de la inserción de datos. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Cargar Fact_Compras\DST - Fact_Compras.Connections[OleDbConnection]"
+                  connectionManagerID="{7FB9C9E1-7C39-4A73-9C8D-F6C969B7AD91}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[DESKTOP-L2H59RE.WEYSLAB_DWH]"
+                  description="La conexión de tiempo de ejecución OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Cargar Fact_Compras\DST - Fact_Compras.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Cargar Fact_Compras\DST - Fact_Compras.Inputs[Entrada de destino de OLE DB].Columns[oc_id]"
+                      cachedDataType="i4"
+                      cachedName="oc_id"
+                      externalMetadataColumnId="Package\DFT - Cargar Fact_Compras\DST - Fact_Compras.Inputs[Entrada de destino de OLE DB].ExternalColumns[oc_id]"
+                      lineageId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].Columns[oc_id]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar Fact_Compras\DST - Fact_Compras.Inputs[Entrada de destino de OLE DB].Columns[fecha_emision_sk]"
+                      cachedDataType="i4"
+                      cachedName="fecha_emision_sk"
+                      externalMetadataColumnId="Package\DFT - Cargar Fact_Compras\DST - Fact_Compras.Inputs[Entrada de destino de OLE DB].ExternalColumns[fecha_emision_sk]"
+                      lineageId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].Columns[fecha_emision_sk]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar Fact_Compras\DST - Fact_Compras.Inputs[Entrada de destino de OLE DB].Columns[cantidad]"
+                      cachedDataType="i4"
+                      cachedName="cantidad"
+                      externalMetadataColumnId="Package\DFT - Cargar Fact_Compras\DST - Fact_Compras.Inputs[Entrada de destino de OLE DB].ExternalColumns[cantidad]"
+                      lineageId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].Columns[cantidad]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar Fact_Compras\DST - Fact_Compras.Inputs[Entrada de destino de OLE DB].Columns[dias_entrega]"
+                      cachedDataType="i4"
+                      cachedName="dias_entrega"
+                      externalMetadataColumnId="Package\DFT - Cargar Fact_Compras\DST - Fact_Compras.Inputs[Entrada de destino de OLE DB].ExternalColumns[dias_entrega]"
+                      lineageId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].Columns[dias_entrega]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar Fact_Compras\DST - Fact_Compras.Inputs[Entrada de destino de OLE DB].Columns[dias_retraso]"
+                      cachedDataType="i4"
+                      cachedName="dias_retraso"
+                      externalMetadataColumnId="Package\DFT - Cargar Fact_Compras\DST - Fact_Compras.Inputs[Entrada de destino de OLE DB].ExternalColumns[dias_retraso]"
+                      lineageId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].Columns[dias_retraso]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar Fact_Compras\DST - Fact_Compras.Inputs[Entrada de destino de OLE DB].Columns[a_tiempo]"
+                      cachedDataType="i4"
+                      cachedName="a_tiempo"
+                      externalMetadataColumnId="Package\DFT - Cargar Fact_Compras\DST - Fact_Compras.Inputs[Entrada de destino de OLE DB].ExternalColumns[a_tiempo]"
+                      lineageId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].Columns[a_tiempo]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar Fact_Compras\DST - Fact_Compras.Inputs[Entrada de destino de OLE DB].Columns[sede_sk]"
+                      cachedDataType="i4"
+                      cachedName="sede_sk"
+                      externalMetadataColumnId="Package\DFT - Cargar Fact_Compras\DST - Fact_Compras.Inputs[Entrada de destino de OLE DB].ExternalColumns[sede_sk]"
+                      lineageId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Sede.Outputs[Salida de entradas coincidentes de búsqueda].Columns[sede_sk]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar Fact_Compras\DST - Fact_Compras.Inputs[Entrada de destino de OLE DB].Columns[proveedor_sk]"
+                      cachedDataType="i4"
+                      cachedName="proveedor_sk"
+                      externalMetadataColumnId="Package\DFT - Cargar Fact_Compras\DST - Fact_Compras.Inputs[Entrada de destino de OLE DB].ExternalColumns[proveedor_sk]"
+                      lineageId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Proveedor.Outputs[Salida de entradas coincidentes de búsqueda].Columns[proveedor_sk]" />
+                    <inputColumn
+                      refId="Package\DFT - Cargar Fact_Compras\DST - Fact_Compras.Inputs[Entrada de destino de OLE DB].Columns[insumo_sk]"
+                      cachedDataType="i4"
+                      cachedName="insumo_sk"
+                      externalMetadataColumnId="Package\DFT - Cargar Fact_Compras\DST - Fact_Compras.Inputs[Entrada de destino de OLE DB].ExternalColumns[insumo_sk]"
+                      lineageId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Insumo.Outputs[Salida de entradas coincidentes de búsqueda].Columns[insumo_sk]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Fact_Compras\DST - Fact_Compras.Inputs[Entrada de destino de OLE DB].ExternalColumns[oc_id]"
+                      dataType="i4"
+                      name="oc_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Fact_Compras\DST - Fact_Compras.Inputs[Entrada de destino de OLE DB].ExternalColumns[fecha_emision_sk]"
+                      dataType="i4"
+                      name="fecha_emision_sk" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Fact_Compras\DST - Fact_Compras.Inputs[Entrada de destino de OLE DB].ExternalColumns[sede_sk]"
+                      dataType="i4"
+                      name="sede_sk" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Fact_Compras\DST - Fact_Compras.Inputs[Entrada de destino de OLE DB].ExternalColumns[proveedor_sk]"
+                      dataType="i4"
+                      name="proveedor_sk" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Fact_Compras\DST - Fact_Compras.Inputs[Entrada de destino de OLE DB].ExternalColumns[insumo_sk]"
+                      dataType="i4"
+                      name="insumo_sk" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Fact_Compras\DST - Fact_Compras.Inputs[Entrada de destino de OLE DB].ExternalColumns[cantidad]"
+                      dataType="i4"
+                      name="cantidad" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Fact_Compras\DST - Fact_Compras.Inputs[Entrada de destino de OLE DB].ExternalColumns[dias_entrega]"
+                      dataType="i4"
+                      name="dias_entrega" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Fact_Compras\DST - Fact_Compras.Inputs[Entrada de destino de OLE DB].ExternalColumns[dias_retraso]"
+                      dataType="i4"
+                      name="dias_retraso" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Fact_Compras\DST - Fact_Compras.Inputs[Entrada de destino de OLE DB].ExternalColumns[a_tiempo]"
+                      dataType="i4"
+                      name="a_tiempo" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Cargar Fact_Compras\DST - Fact_Compras.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\DFT - Cargar Fact_Compras\DST - Fact_Compras.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Cargar Fact_Compras\DST - Fact_Compras.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar Fact_Compras\DST - Fact_Compras.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Fact_Compras\DST - Fact_Compras.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar Fact_Compras\DST - Fact_Compras.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Insumo"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Búsqueda;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;6"
+              description="Combina columnas adicionales con el flujo de datos mediante la búsqueda de valores en una tabla. Por ejemplo, se combina la columna 'id. de empleado' con la tabla de empleados para obtener la 'fecha de contratación' y 'el nombre de empleado'. Se recomienda esta transformación cuando hay suficiente espacio en memoria para la tabla de búsqueda."
+              name="LKP - Buscar Insumo"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Especifica la instrucción SQL que genera la tabla de búsqueda."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT insumo_id, insumo_sk FROM dbo.Dim_Insumo WHERE es_vigente = 1;</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica una instrucción SQL que usa parámetros para generar la tabla de búsqueda."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT insumo_id, insumo_sk FROM dbo.Dim_Insumo WHERE es_vigente = 1;) [refTable]
+where [refTable].[insumo_id] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el tipo de conexión utilizado para tener acceso al conjunto de datos de referencia."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el tipo de caché de la tabla de búsqueda."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cómo la transformación de búsquedas trata las filas sin entradas coincidentes en el conjunto de datos de referencia."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el porcentaje de la caché asignado a las filas sin entradas coincidentes en el conjunto de datos de referencia."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Uso de memoria máximo para la caché de referencia en una plataforma de 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Uso de memoria máximo para la caché de referencia en una plataforma de 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indica si se debe hacer referencia a metadatos en formato XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="insumo_id" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="insumo_sk" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Especifica la lista de identificadores de linaje que están asignados a los parámetros que usa la instrucción SQL de la propiedad SQLCommand. Las entradas de la lista están separadas por puntos y comas."
+                  name="ParameterMap">#{Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].Columns[insumo_id]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determina si las claves duplicadas de los datos de referencia se deben tratar como errores cuando se usa el modo de caché."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Insumo.Connections[OleDbConnection]"
+                  connectionManagerID="{7FB9C9E1-7C39-4A73-9C8D-F6C969B7AD91}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[DESKTOP-L2H59RE.WEYSLAB_DWH]"
+                  description="Administrador de conexiones utilizado para obtener acceso a los datos de búsqueda."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Insumo.Inputs[Entrada de búsqueda]"
+                  name="Entrada de búsqueda">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Insumo.Inputs[Entrada de búsqueda].Columns[insumo_id]"
+                      cachedDataType="i4"
+                      cachedName="insumo_id"
+                      lineageId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].Columns[insumo_id]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Especifica la columna de la tabla de referencia con la que se combina una columna."
+                          name="JoinToReferenceColumn">insumo_id</property>
+                        <property
+                          dataType="System.Null"
+                          description="Especifica la columna de la tabla de referencia de la que se copia una columna."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Insumo.Outputs[Salida de entradas coincidentes de búsqueda]"
+                  errorOrTruncationOperation="Búsqueda"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Salida de entradas coincidentes de búsqueda"
+                  synchronousInputId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Insumo.Inputs[Entrada de búsqueda]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Insumo.Outputs[Salida de entradas coincidentes de búsqueda].Columns[insumo_sk]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copiar columna"
+                      lineageId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Insumo.Outputs[Salida de entradas coincidentes de búsqueda].Columns[insumo_sk]"
+                      name="insumo_sk"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Especifica la columna de la tabla de referencia de la que se copia una columna."
+                          name="CopyFromReferenceColumn">insumo_sk</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Insumo.Outputs[Salida de entradas no coincidentes de búsqueda]"
+                  description="Salida de búsqueda que trata las filas sin entradas coincidentes en el conjunto de datos de referencia. Utilice esta salida cuando la propiedad NoMatchBehavior esté establecida en 'Enviar las filas sin entradas coincidentes a la salida de entradas no coincidentes'."
+                  exclusionGroup="1"
+                  name="Salida de entradas no coincidentes de búsqueda"
+                  synchronousInputId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Insumo.Inputs[Entrada de búsqueda]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Insumo.Outputs[Salida de error de búsqueda]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de búsqueda"
+                  synchronousInputId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Insumo.Inputs[Entrada de búsqueda]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Insumo.Outputs[Salida de error de búsqueda].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Insumo.Outputs[Salida de error de búsqueda].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Insumo.Outputs[Salida de error de búsqueda].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Insumo.Outputs[Salida de error de búsqueda].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Proveedor"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Búsqueda;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;6"
+              description="Combina columnas adicionales con el flujo de datos mediante la búsqueda de valores en una tabla. Por ejemplo, se combina la columna 'id. de empleado' con la tabla de empleados para obtener la 'fecha de contratación' y 'el nombre de empleado'. Se recomienda esta transformación cuando hay suficiente espacio en memoria para la tabla de búsqueda."
+              name="LKP - Buscar Proveedor"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Especifica la instrucción SQL que genera la tabla de búsqueda."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT proveedor_id, proveedor_sk FROM dbo.Dim_Proveedor;</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica una instrucción SQL que usa parámetros para generar la tabla de búsqueda."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT proveedor_id, proveedor_sk FROM dbo.Dim_Proveedor;) [refTable]
+where [refTable].[proveedor_id] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el tipo de conexión utilizado para tener acceso al conjunto de datos de referencia."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el tipo de caché de la tabla de búsqueda."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cómo la transformación de búsquedas trata las filas sin entradas coincidentes en el conjunto de datos de referencia."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el porcentaje de la caché asignado a las filas sin entradas coincidentes en el conjunto de datos de referencia."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Uso de memoria máximo para la caché de referencia en una plataforma de 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Uso de memoria máximo para la caché de referencia en una plataforma de 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indica si se debe hacer referencia a metadatos en formato XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="proveedor_id" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="proveedor_sk" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Especifica la lista de identificadores de linaje que están asignados a los parámetros que usa la instrucción SQL de la propiedad SQLCommand. Las entradas de la lista están separadas por puntos y comas."
+                  name="ParameterMap">#{Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].Columns[proveedor_id]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determina si las claves duplicadas de los datos de referencia se deben tratar como errores cuando se usa el modo de caché."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Proveedor.Connections[OleDbConnection]"
+                  connectionManagerID="{7FB9C9E1-7C39-4A73-9C8D-F6C969B7AD91}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[DESKTOP-L2H59RE.WEYSLAB_DWH]"
+                  description="Administrador de conexiones utilizado para obtener acceso a los datos de búsqueda."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Proveedor.Inputs[Entrada de búsqueda]"
+                  name="Entrada de búsqueda">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Proveedor.Inputs[Entrada de búsqueda].Columns[proveedor_id]"
+                      cachedDataType="i4"
+                      cachedName="proveedor_id"
+                      lineageId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].Columns[proveedor_id]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Especifica la columna de la tabla de referencia con la que se combina una columna."
+                          name="JoinToReferenceColumn">proveedor_id</property>
+                        <property
+                          dataType="System.Null"
+                          description="Especifica la columna de la tabla de referencia de la que se copia una columna."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Proveedor.Outputs[Salida de entradas coincidentes de búsqueda]"
+                  errorOrTruncationOperation="Búsqueda"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Salida de entradas coincidentes de búsqueda"
+                  synchronousInputId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Proveedor.Inputs[Entrada de búsqueda]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Proveedor.Outputs[Salida de entradas coincidentes de búsqueda].Columns[proveedor_sk]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copiar columna"
+                      lineageId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Proveedor.Outputs[Salida de entradas coincidentes de búsqueda].Columns[proveedor_sk]"
+                      name="proveedor_sk"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Especifica la columna de la tabla de referencia de la que se copia una columna."
+                          name="CopyFromReferenceColumn">proveedor_sk</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Proveedor.Outputs[Salida de entradas no coincidentes de búsqueda]"
+                  description="Salida de búsqueda que trata las filas sin entradas coincidentes en el conjunto de datos de referencia. Utilice esta salida cuando la propiedad NoMatchBehavior esté establecida en 'Enviar las filas sin entradas coincidentes a la salida de entradas no coincidentes'."
+                  exclusionGroup="1"
+                  name="Salida de entradas no coincidentes de búsqueda"
+                  synchronousInputId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Proveedor.Inputs[Entrada de búsqueda]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Proveedor.Outputs[Salida de error de búsqueda]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de búsqueda"
+                  synchronousInputId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Proveedor.Inputs[Entrada de búsqueda]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Proveedor.Outputs[Salida de error de búsqueda].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Proveedor.Outputs[Salida de error de búsqueda].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Proveedor.Outputs[Salida de error de búsqueda].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Proveedor.Outputs[Salida de error de búsqueda].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Sede"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Búsqueda;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;6"
+              description="Combina columnas adicionales con el flujo de datos mediante la búsqueda de valores en una tabla. Por ejemplo, se combina la columna 'id. de empleado' con la tabla de empleados para obtener la 'fecha de contratación' y 'el nombre de empleado'. Se recomienda esta transformación cuando hay suficiente espacio en memoria para la tabla de búsqueda."
+              name="LKP - Buscar Sede"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Especifica la instrucción SQL que genera la tabla de búsqueda."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT sede_id, sede_sk FROM dbo.Dim_Sede;</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica una instrucción SQL que usa parámetros para generar la tabla de búsqueda."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT sede_id, sede_sk FROM dbo.Dim_Sede;) [refTable]
+where [refTable].[sede_id] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el tipo de conexión utilizado para tener acceso al conjunto de datos de referencia."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el tipo de caché de la tabla de búsqueda."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cómo la transformación de búsquedas trata las filas sin entradas coincidentes en el conjunto de datos de referencia."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el porcentaje de la caché asignado a las filas sin entradas coincidentes en el conjunto de datos de referencia."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Uso de memoria máximo para la caché de referencia en una plataforma de 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Uso de memoria máximo para la caché de referencia en una plataforma de 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indica si se debe hacer referencia a metadatos en formato XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="sede_id" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="sede_sk" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Especifica la lista de identificadores de linaje que están asignados a los parámetros que usa la instrucción SQL de la propiedad SQLCommand. Las entradas de la lista están separadas por puntos y comas."
+                  name="ParameterMap">#{Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].Columns[sede_id]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determina si las claves duplicadas de los datos de referencia se deben tratar como errores cuando se usa el modo de caché."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Sede.Connections[OleDbConnection]"
+                  connectionManagerID="{7FB9C9E1-7C39-4A73-9C8D-F6C969B7AD91}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[DESKTOP-L2H59RE.WEYSLAB_DWH]"
+                  description="Administrador de conexiones utilizado para obtener acceso a los datos de búsqueda."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Sede.Inputs[Entrada de búsqueda]"
+                  name="Entrada de búsqueda">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Sede.Inputs[Entrada de búsqueda].Columns[sede_id]"
+                      cachedDataType="i4"
+                      cachedName="sede_id"
+                      lineageId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].Columns[sede_id]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Especifica la columna de la tabla de referencia con la que se combina una columna."
+                          name="JoinToReferenceColumn">sede_id</property>
+                        <property
+                          dataType="System.Null"
+                          description="Especifica la columna de la tabla de referencia de la que se copia una columna."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Sede.Outputs[Salida de entradas coincidentes de búsqueda]"
+                  errorOrTruncationOperation="Búsqueda"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Salida de entradas coincidentes de búsqueda"
+                  synchronousInputId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Sede.Inputs[Entrada de búsqueda]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Sede.Outputs[Salida de entradas coincidentes de búsqueda].Columns[sede_sk]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copiar columna"
+                      lineageId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Sede.Outputs[Salida de entradas coincidentes de búsqueda].Columns[sede_sk]"
+                      name="sede_sk"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Especifica la columna de la tabla de referencia de la que se copia una columna."
+                          name="CopyFromReferenceColumn">sede_sk</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Sede.Outputs[Salida de entradas no coincidentes de búsqueda]"
+                  description="Salida de búsqueda que trata las filas sin entradas coincidentes en el conjunto de datos de referencia. Utilice esta salida cuando la propiedad NoMatchBehavior esté establecida en 'Enviar las filas sin entradas coincidentes a la salida de entradas no coincidentes'."
+                  exclusionGroup="1"
+                  name="Salida de entradas no coincidentes de búsqueda"
+                  synchronousInputId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Sede.Inputs[Entrada de búsqueda]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Sede.Outputs[Salida de error de búsqueda]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de búsqueda"
+                  synchronousInputId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Sede.Inputs[Entrada de búsqueda]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Sede.Outputs[Salida de error de búsqueda].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Sede.Outputs[Salida de error de búsqueda].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Sede.Outputs[Salida de error de búsqueda].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Sede.Outputs[Salida de error de búsqueda].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Cargar Fact_Compras\RC - Contar Filas"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Recuento de filas;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;0"
+              description="Cuenta las filas a medida que pasan por un flujo de datos. Por ejemplo, se usa el número de filas procesadas para determinar si deben o no realizarse operaciones de limpieza o actualizar el texto de un mensaje de correo electrónico para comunicar el estado de procesamiento."
+              name="RC - Contar Filas">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el recuento de filas."
+                  name="VariableName">User::FilasCargadas</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT - Cargar Fact_Compras\RC - Contar Filas.Inputs[Entrada de Recuento de filas 1]"
+                  hasSideEffects="true"
+                  name="Entrada de Recuento de filas 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Cargar Fact_Compras\RC - Contar Filas.Outputs[Salida de Recuento de filas 1]"
+                  name="Salida de Recuento de filas 1"
+                  synchronousInputId="Package\DFT - Cargar Fact_Compras\RC - Contar Filas.Inputs[Entrada de Recuento de filas 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="SRC - Ordenes Compra"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable">User::QueryCompras</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parámetros del comando SQL y las variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Connections[OleDbConnection]"
+                  connectionManagerID="{D188C4F9-A69A-4CF8-96AE-BA468882F7EF}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[DESKTOP-L2H59RE.WEYSLAB_OLTP]"
+                  description="La conexión de tiempo de ejecución OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].Columns[oc_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].ExternalColumns[oc_id]"
+                      lineageId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].Columns[oc_id]"
+                      name="oc_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].Columns[fecha_emision_sk]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].ExternalColumns[fecha_emision_sk]"
+                      lineageId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].Columns[fecha_emision_sk]"
+                      name="fecha_emision_sk"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].Columns[sede_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].ExternalColumns[sede_id]"
+                      lineageId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].Columns[sede_id]"
+                      name="sede_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].Columns[proveedor_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].ExternalColumns[proveedor_id]"
+                      lineageId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].Columns[proveedor_id]"
+                      name="proveedor_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].Columns[insumo_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].ExternalColumns[insumo_id]"
+                      lineageId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].Columns[insumo_id]"
+                      name="insumo_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].Columns[cantidad]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].ExternalColumns[cantidad]"
+                      lineageId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].Columns[cantidad]"
+                      name="cantidad"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].Columns[dias_entrega]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].ExternalColumns[dias_entrega]"
+                      lineageId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].Columns[dias_entrega]"
+                      name="dias_entrega"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].Columns[dias_retraso]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].ExternalColumns[dias_retraso]"
+                      lineageId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].Columns[dias_retraso]"
+                      name="dias_retraso"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].Columns[a_tiempo]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].ExternalColumns[a_tiempo]"
+                      lineageId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].Columns[a_tiempo]"
+                      name="a_tiempo"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].ExternalColumns[oc_id]"
+                      dataType="i4"
+                      name="oc_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].ExternalColumns[fecha_emision_sk]"
+                      dataType="i4"
+                      name="fecha_emision_sk" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].ExternalColumns[sede_id]"
+                      dataType="i4"
+                      name="sede_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].ExternalColumns[proveedor_id]"
+                      dataType="i4"
+                      name="proveedor_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].ExternalColumns[insumo_id]"
+                      dataType="i4"
+                      name="insumo_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].ExternalColumns[cantidad]"
+                      dataType="i4"
+                      name="cantidad" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].ExternalColumns[dias_entrega]"
+                      dataType="i4"
+                      name="dias_entrega" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].ExternalColumns[dias_retraso]"
+                      dataType="i4"
+                      name="dias_retraso" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB].ExternalColumns[a_tiempo]"
+                      dataType="i4"
+                      name="a_tiempo" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de error de origen de OLE DB].Columns[oc_id]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de error de origen de OLE DB].Columns[oc_id]"
+                      name="oc_id" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de error de origen de OLE DB].Columns[fecha_emision_sk]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de error de origen de OLE DB].Columns[fecha_emision_sk]"
+                      name="fecha_emision_sk" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de error de origen de OLE DB].Columns[sede_id]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de error de origen de OLE DB].Columns[sede_id]"
+                      name="sede_id" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de error de origen de OLE DB].Columns[proveedor_id]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de error de origen de OLE DB].Columns[proveedor_id]"
+                      name="proveedor_id" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de error de origen de OLE DB].Columns[insumo_id]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de error de origen de OLE DB].Columns[insumo_id]"
+                      name="insumo_id" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de error de origen de OLE DB].Columns[cantidad]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de error de origen de OLE DB].Columns[cantidad]"
+                      name="cantidad" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de error de origen de OLE DB].Columns[dias_entrega]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de error de origen de OLE DB].Columns[dias_entrega]"
+                      name="dias_entrega" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de error de origen de OLE DB].Columns[dias_retraso]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de error de origen de OLE DB].Columns[dias_retraso]"
+                      name="dias_retraso" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de error de origen de OLE DB].Columns[a_tiempo]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de error de origen de OLE DB].Columns[a_tiempo]"
+                      name="a_tiempo" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT - Cargar Fact_Compras.Paths[Salida de entradas coincidentes de búsqueda]"
+              endId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Proveedor.Inputs[Entrada de búsqueda]"
+              name="Salida de entradas coincidentes de búsqueda"
+              startId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Sede.Outputs[Salida de entradas coincidentes de búsqueda]" />
+            <path
+              refId="Package\DFT - Cargar Fact_Compras.Paths[Salida de entradas coincidentes de búsqueda1]"
+              endId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Insumo.Inputs[Entrada de búsqueda]"
+              name="Salida de entradas coincidentes de búsqueda"
+              startId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Proveedor.Outputs[Salida de entradas coincidentes de búsqueda]" />
+            <path
+              refId="Package\DFT - Cargar Fact_Compras.Paths[Salida de entradas coincidentes de búsqueda2]"
+              endId="Package\DFT - Cargar Fact_Compras\RC - Contar Filas.Inputs[Entrada de Recuento de filas 1]"
+              name="Salida de entradas coincidentes de búsqueda"
+              startId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Insumo.Outputs[Salida de entradas coincidentes de búsqueda]" />
+            <path
+              refId="Package\DFT - Cargar Fact_Compras.Paths[Salida de origen de OLE DB]"
+              endId="Package\DFT - Cargar Fact_Compras\LKP - Buscar Sede.Inputs[Entrada de búsqueda]"
+              name="Salida de origen de OLE DB"
+              startId="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra.Outputs[Salida de origen de OLE DB]" />
+            <path
+              refId="Package\DFT - Cargar Fact_Compras.Paths[Salida de Recuento de filas 1]"
+              endId="Package\DFT - Cargar Fact_Compras\DST - Fact_Compras.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de Recuento de filas 1"
+              startId="Package\DFT - Cargar Fact_Compras\RC - Contar Filas.Outputs[Salida de Recuento de filas 1]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Actualizar Marca y Reconciliar"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{B6F22FED-9A4B-4D64-A3C2-25F3D64505B3}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Actualizar Marca y Reconciliar"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{7FB9C9E1-7C39-4A73-9C8D-F6C969B7AD91}"
+          SQLTask:SqlStatementSource="-- 1. Avanzar marca de agua de compras&#xA;UPDATE dbo.etl_Marca_Agua&#xA;SET ultimo_valor = (SELECT ISNULL(MAX(oc_id), ultimo_valor) FROM dbo.Fact_Compras),&#xA;    actualizado_en = GETDATE()&#xA;WHERE tabla = 'Fact_Compras';&#xA;&#xA;-- 2. Registrar auditoría en etl_Reconciliacion&#xA;INSERT INTO dbo.etl_Reconciliacion (&#xA;    ejecutado_en, entidad, filas_origen, filas_destino, suma_origen, suma_destino&#xA;)&#xA;SELECT &#xA;    GETDATE(),&#xA;    'compras',&#xA;    (SELECT COUNT(*) FROM WEYSLAB_OLTP.dbo.orden_compra WHERE fecha_recepcion IS NOT NULL),&#xA;    (SELECT COUNT(*) FROM dbo.Fact_Compras),&#xA;    (SELECT ISNULL(SUM(cantidad), 0) FROM WEYSLAB_OLTP.dbo.orden_compra WHERE fecha_recepcion IS NOT NULL),&#xA;    (SELECT ISNULL(SUM(cantidad), 0) FROM dbo.Fact_Compras);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Leer Marca Agua"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{05C0C78E-3760-432C-BD29-208C40C21AB4}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Leer Marca Agua"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{7FB9C9E1-7C39-4A73-9C8D-F6C969B7AD91}"
+          SQLTask:SqlStatementSource="SELECT ultimo_valor FROM dbo.etl_Marca_Agua WHERE tabla = 'Fact_Compras';"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="ultimo_valor"
+            SQLTask:DtsVariableName="User::UltimaOC" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción]"
+      DTS:CreationName=""
+      DTS:DTSID="{812BEB26-2730-4C9B-8DBB-18AA63350B59}"
+      DTS:From="Package\SQL - Leer Marca Agua"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción"
+      DTS:To="Package\DFT - Cargar Fact_Compras" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{321A088F-7CF7-411D-8D06-6F3E79B15952}"
+      DTS:From="Package\DFT - Cargar Fact_Compras"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 1"
+      DTS:To="Package\SQL - Actualizar Marca y Reconciliar" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Esta sección CDATA contiene la información de diseño del paquete. Esta sección incluye información como, por ejemplo, las coordenadas (x,y), el ancho y el alto.-->
+<!--Si edita manualmente esta sección y comete un error, puede eliminarlo. -->
+<!--El paquete podrá cargarse normalmente, pero se perderá la información de diseño anterior y el diseñador reorganizará los elementos automáticamente en la superficie de diseño.-->
+<Objects
+  Version="8">
+  <!--Cada uno de los nodos siguientes contiene propiedades que no afectan al comportamiento en tiempo de ejecución.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="219,42"
+          Id="Package\DFT - Cargar Fact_Compras"
+          TopLeft="292,252" />
+        <NodeLayout
+          Size="258,42"
+          Id="Package\SQL - Actualizar Marca y Reconciliar"
+          TopLeft="297,353" />
+        <NodeLayout
+          Size="195,42"
+          Id="Package\SQL - Leer Marca Agua"
+          TopLeft="270,133" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción]"
+          TopLeft="367.5,175">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="34,77"
+              Start="0,0"
+              End="34,69.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,34.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,34.5"
+                    Point2="0,38.5"
+                    Point3="4,38.5" />
+                  <mssgle:LineSegment
+                    End="30,38.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="30,38.5"
+                    Point2="34,38.5"
+                    Point3="34,42.5" />
+                  <mssgle:LineSegment
+                    End="34,69.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 1]"
+          TopLeft="401.5,294">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="24.5,59"
+              Start="0,0"
+              End="24.5,51.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,25.5"
+                    Point2="0,29.5"
+                    Point3="4,29.5" />
+                  <mssgle:LineSegment
+                    End="20.5,29.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="20.5,29.5"
+                    Point2="24.5,29.5"
+                    Point3="24.5,33.5" />
+                  <mssgle:LineSegment
+                    End="24.5,51.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT - Cargar Fact_Compras">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="196,42"
+          Id="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra"
+          TopLeft="534,66" />
+        <NodeLayout
+          Size="197,42"
+          Id="Package\DFT - Cargar Fact_Compras\LKP - Buscar Proveedor"
+          TopLeft="516,297" />
+        <NodeLayout
+          Size="164,42"
+          Id="Package\DFT - Cargar Fact_Compras\RC - Contar Filas"
+          TopLeft="527,492" />
+        <NodeLayout
+          Size="172,42"
+          Id="Package\DFT - Cargar Fact_Compras\LKP - Buscar Sede"
+          TopLeft="536,180" />
+        <NodeLayout
+          Size="183,42"
+          Id="Package\DFT - Cargar Fact_Compras\LKP - Buscar Insumo"
+          TopLeft="523,404" />
+        <NodeLayout
+          Size="183,42"
+          Id="Package\DFT - Cargar Fact_Compras\DST - Fact_Compras"
+          TopLeft="524,585" />
+        <EdgeLayout
+          Id="Package\DFT - Cargar Fact_Compras.Paths[Salida de Recuento de filas 1]"
+          TopLeft="612.25,534">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,51"
+              Start="0,0"
+              End="0,43.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,43.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT - Cargar Fact_Compras.Paths[Salida de origen de OLE DB]"
+          TopLeft="632,108">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-10,72"
+              Start="0,0"
+              End="-10,64.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,32"
+                    Point2="0,36"
+                    Point3="-4,36" />
+                  <mssgle:LineSegment
+                    End="-6,36" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-6,36"
+                    Point2="-10,36"
+                    Point3="-10,40" />
+                  <mssgle:LineSegment
+                    End="-10,64.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT - Cargar Fact_Compras.Paths[Salida de entradas coincidentes de búsqueda2]"
+          TopLeft="611.75,446">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,46"
+              Start="0,0"
+              End="0,38.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,38.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-99.8190234375,13.15234375,199.638046875,12.1953125"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT - Cargar Fact_Compras.Paths[Salida de entradas coincidentes de búsqueda1]"
+          TopLeft="614.5,339">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,65"
+              Start="0,0"
+              End="0,57.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,57.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-99.8190234375,22.65234375,199.638046875,12.1953125"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT - Cargar Fact_Compras.Paths[Salida de entradas coincidentes de búsqueda]"
+          TopLeft="618.25,222">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,75"
+              Start="0,0"
+              End="0,67.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,67.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-99.8190234375,27.65234375,199.638046875,12.1953125"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Cargar Fact_Compras\SRC - Ordenes Compra">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Cargar Fact_Compras\LKP - Buscar Proveedor">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Cargar Fact_Compras\LKP - Buscar Sede">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Cargar Fact_Compras\LKP - Buscar Insumo">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Cargar Fact_Compras\DST - Fact_Compras">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

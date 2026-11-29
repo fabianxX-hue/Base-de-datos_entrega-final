@@ -1,0 +1,1527 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/20/2026 6:19:44 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-L2H59RE"
+  DTS:CreatorName="DESKTOP-L2H59RE\ADM"
+  DTS:DTSID="{1FEA4C20-BA31-49C9-BC4B-10BDE692B3D9}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="10250"
+  DTS:ObjectName="04_Exportar_Excel"
+  DTS:PackageType="5"
+  DTS:VersionBuild="8"
+  DTS:VersionGUID="{6FA7ABCD-E26D-44B2-B594-594477DB69F6}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Administrador de conexiones con Excel]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{C1EE18E1-8FBA-4933-8CA5-690730E78C19}"
+      DTS:ObjectName="Administrador de conexiones con Excel">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.16.0;Data Source=C:\Users\ADM\Desktop\WEYSLAB_Datos.xlsx;Extended Properties=&quot;Excel 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Administrador de conexiones con Excel 1]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{4948F0A6-E704-4612-AC87-5A719A99AAEC}"
+      DTS:ObjectName="Administrador de conexiones con Excel 1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\ADM\Desktop\WEYSLAB_Datos.xlsx;Extended Properties=&quot;Excel 12.0 XML;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Exportar Fact_Compras"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{3F8C1EA6-4C7B-4725-BB44-FCABC6D00193}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Exportar Fact_Compras"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT - Exportar Fact_Compras\Destino de Excel"
+              componentClassID="Microsoft.ExcelDestination"
+              contactInfo="Destino de Excel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;0"
+              description="Destino de Excel"
+              name="Destino de Excel"
+              usesDispositions="true">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">Comprasl$</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automáticamente en el destino. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrán NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrán sus valores predeterminados insertados en el destino. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rápida. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuándo se emiten confirmaciones durante la inserción de datos. El valor 0 especifica que se emitirá una confirmación al final de la inserción de datos. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Administrador de conexiones con Excel 1]"
+                  connectionManagerRefId="Package.ConnectionManagers[Administrador de conexiones con Excel 1]"
+                  description="La conexión de tiempo de ejecución OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Inputs[Entrada de destino de Excel]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de Excel">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Inputs[Entrada de destino de Excel].Columns[oc_id]"
+                      cachedDataType="i4"
+                      cachedName="oc_id"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[oc_id]"
+                      lineageId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[oc_id]" />
+                    <inputColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Inputs[Entrada de destino de Excel].Columns[fecha_emision]"
+                      cachedDataType="dbDate"
+                      cachedName="fecha_emision"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[fecha_emision]"
+                      lineageId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[fecha_emision]" />
+                    <inputColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Inputs[Entrada de destino de Excel].Columns[sede]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="sede"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[sede]"
+                      lineageId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[sede]" />
+                    <inputColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Inputs[Entrada de destino de Excel].Columns[ruc_proveedor]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="ruc_proveedor"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[ruc_proveedor]"
+                      lineageId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[ruc_proveedor]" />
+                    <inputColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Inputs[Entrada de destino de Excel].Columns[proveedor]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="proveedor"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[proveedor]"
+                      lineageId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[proveedor]" />
+                    <inputColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Inputs[Entrada de destino de Excel].Columns[dias_prometidos]"
+                      cachedDataType="i4"
+                      cachedName="dias_prometidos"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[dias_prometidos]"
+                      lineageId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[dias_prometidos]" />
+                    <inputColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Inputs[Entrada de destino de Excel].Columns[codigo_insumo]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="codigo_insumo"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[codigo_insumo]"
+                      lineageId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[codigo_insumo]" />
+                    <inputColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Inputs[Entrada de destino de Excel].Columns[insumo]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="insumo"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[insumo]"
+                      lineageId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[insumo]" />
+                    <inputColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Inputs[Entrada de destino de Excel].Columns[categoria]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="categoria"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[categoria]"
+                      lineageId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[categoria]" />
+                    <inputColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Inputs[Entrada de destino de Excel].Columns[cantidad]"
+                      cachedDataType="i4"
+                      cachedName="cantidad"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[cantidad]"
+                      lineageId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[cantidad]" />
+                    <inputColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Inputs[Entrada de destino de Excel].Columns[dias_entrega]"
+                      cachedDataType="i4"
+                      cachedName="dias_entrega"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[dias_entrega]"
+                      lineageId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[dias_entrega]" />
+                    <inputColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Inputs[Entrada de destino de Excel].Columns[dias_retraso]"
+                      cachedDataType="i4"
+                      cachedName="dias_retraso"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[dias_retraso]"
+                      lineageId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[dias_retraso]" />
+                    <inputColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Inputs[Entrada de destino de Excel].Columns[a_tiempo]"
+                      cachedDataType="i4"
+                      cachedName="a_tiempo"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[a_tiempo]"
+                      lineageId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[a_tiempo]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[oc_id]"
+                      dataType="wstr"
+                      length="255"
+                      name="oc_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[fecha_emision]"
+                      dataType="wstr"
+                      length="255"
+                      name="fecha_emision" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[sede]"
+                      dataType="wstr"
+                      length="255"
+                      name="sede" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[ruc_proveedor]"
+                      dataType="wstr"
+                      length="255"
+                      name="ruc_proveedor" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[proveedor]"
+                      dataType="wstr"
+                      length="255"
+                      name="proveedor" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[dias_prometidos]"
+                      dataType="wstr"
+                      length="255"
+                      name="dias_prometidos" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[codigo_insumo]"
+                      dataType="wstr"
+                      length="255"
+                      name="codigo_insumo" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[insumo]"
+                      dataType="wstr"
+                      length="255"
+                      name="insumo" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[categoria]"
+                      dataType="wstr"
+                      length="255"
+                      name="categoria" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[cantidad]"
+                      dataType="wstr"
+                      length="255"
+                      name="cantidad" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[dias_entrega]"
+                      dataType="wstr"
+                      length="255"
+                      name="dias_entrega" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[dias_retraso]"
+                      dataType="wstr"
+                      length="255"
+                      name="dias_retraso" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[a_tiempo]"
+                      dataType="wstr"
+                      length="255"
+                      name="a_tiempo" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Outputs[Salida de error de destino de Excel]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de Excel"
+                  synchronousInputId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Inputs[Entrada de destino de Excel]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Outputs[Salida de error de destino de Excel].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Outputs[Salida de error de destino de Excel].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Outputs[Salida de error de destino de Excel].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Outputs[Salida de error de destino de Excel].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Origen de OLE DB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT 
+    fc.oc_id,
+    d.fecha AS fecha_emision,
+    CAST(s.nombre AS NVARCHAR(100)) AS sede,
+    CAST(p.ruc AS NVARCHAR(20)) AS ruc_proveedor,
+    CAST(p.razon_social AS NVARCHAR(100)) AS proveedor,
+    p.lead_time_dias AS dias_prometidos,
+    CAST(i.codigo AS NVARCHAR(20)) AS codigo_insumo,
+    CAST(i.nombre AS NVARCHAR(100)) AS insumo,
+    CAST(i.categoria AS NVARCHAR(50)) AS categoria,
+    fc.cantidad,
+    fc.dias_entrega,
+    fc.dias_retraso,
+    fc.a_tiempo
+FROM dbo.Fact_Compras fc
+JOIN dbo.Dim_Fecha d ON fc.fecha_emision_sk = d.fecha_sk
+JOIN dbo.Dim_Sede s ON fc.sede_sk = s.sede_sk
+JOIN dbo.Dim_Proveedor p ON fc.proveedor_sk = p.proveedor_sk
+JOIN dbo.Dim_Insumo i ON fc.insumo_sk = i.insumo_sk;</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parámetros del comando SQL y las variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{7FB9C9E1-7C39-4A73-9C8D-F6C969B7AD91}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[DESKTOP-L2H59RE.WEYSLAB_DWH]"
+                  description="La conexión de tiempo de ejecución OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[oc_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[oc_id]"
+                      lineageId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[oc_id]"
+                      name="oc_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[fecha_emision]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[fecha_emision]"
+                      lineageId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[fecha_emision]"
+                      name="fecha_emision"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[sede]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[sede]"
+                      length="100"
+                      lineageId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[sede]"
+                      name="sede"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[ruc_proveedor]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[ruc_proveedor]"
+                      length="20"
+                      lineageId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[ruc_proveedor]"
+                      name="ruc_proveedor"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[proveedor]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[proveedor]"
+                      length="100"
+                      lineageId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[proveedor]"
+                      name="proveedor"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[dias_prometidos]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[dias_prometidos]"
+                      lineageId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[dias_prometidos]"
+                      name="dias_prometidos"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[codigo_insumo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[codigo_insumo]"
+                      length="20"
+                      lineageId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[codigo_insumo]"
+                      name="codigo_insumo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[insumo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[insumo]"
+                      length="100"
+                      lineageId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[insumo]"
+                      name="insumo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[categoria]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[categoria]"
+                      length="50"
+                      lineageId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[categoria]"
+                      name="categoria"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[cantidad]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[cantidad]"
+                      lineageId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[cantidad]"
+                      name="cantidad"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[dias_entrega]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[dias_entrega]"
+                      lineageId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[dias_entrega]"
+                      name="dias_entrega"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[dias_retraso]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[dias_retraso]"
+                      lineageId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[dias_retraso]"
+                      name="dias_retraso"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[a_tiempo]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[a_tiempo]"
+                      lineageId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[a_tiempo]"
+                      name="a_tiempo"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[oc_id]"
+                      dataType="i4"
+                      name="oc_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[fecha_emision]"
+                      dataType="dbDate"
+                      name="fecha_emision" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[sede]"
+                      dataType="wstr"
+                      length="100"
+                      name="sede" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[ruc_proveedor]"
+                      dataType="wstr"
+                      length="20"
+                      name="ruc_proveedor" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[proveedor]"
+                      dataType="wstr"
+                      length="100"
+                      name="proveedor" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[dias_prometidos]"
+                      dataType="i4"
+                      name="dias_prometidos" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[codigo_insumo]"
+                      dataType="wstr"
+                      length="20"
+                      name="codigo_insumo" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[insumo]"
+                      dataType="wstr"
+                      length="100"
+                      name="insumo" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[categoria]"
+                      dataType="wstr"
+                      length="50"
+                      name="categoria" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[cantidad]"
+                      dataType="i4"
+                      name="cantidad" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[dias_entrega]"
+                      dataType="i4"
+                      name="dias_entrega" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[dias_retraso]"
+                      dataType="i4"
+                      name="dias_retraso" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[a_tiempo]"
+                      dataType="i4"
+                      name="a_tiempo" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[oc_id]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[oc_id]"
+                      name="oc_id" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[fecha_emision]"
+                      dataType="dbDate"
+                      lineageId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[fecha_emision]"
+                      name="fecha_emision" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[sede]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[sede]"
+                      name="sede" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ruc_proveedor]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ruc_proveedor]"
+                      name="ruc_proveedor" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[proveedor]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[proveedor]"
+                      name="proveedor" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[dias_prometidos]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[dias_prometidos]"
+                      name="dias_prometidos" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[codigo_insumo]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[codigo_insumo]"
+                      name="codigo_insumo" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[insumo]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[insumo]"
+                      name="insumo" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[categoria]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[categoria]"
+                      name="categoria" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[cantidad]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[cantidad]"
+                      name="cantidad" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[dias_entrega]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[dias_entrega]"
+                      name="dias_entrega" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[dias_retraso]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[dias_retraso]"
+                      name="dias_retraso" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[a_tiempo]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[a_tiempo]"
+                      name="a_tiempo" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT - Exportar Fact_Compras.Paths[Salida de origen de OLE DB]"
+              endId="Package\DFT - Exportar Fact_Compras\Destino de Excel.Inputs[Entrada de destino de Excel]"
+              name="Salida de origen de OLE DB"
+              startId="Package\DFT - Exportar Fact_Compras\Origen de OLE DB.Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Exportar Fact_Movimientos"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{04E35E37-FABB-4A21-A0A9-82DE44801446}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Exportar Fact_Movimientos"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel"
+              componentClassID="Microsoft.ExcelDestination"
+              contactInfo="Destino de Excel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;0"
+              description="Destino de Excel"
+              name="Destino de Excel"
+              usesDispositions="true">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">Movimientosl$</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automáticamente en el destino. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrán NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrán sus valores predeterminados insertados en el destino. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rápida. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuándo se emiten confirmaciones durante la inserción de datos. El valor 0 especifica que se emitirá una confirmación al final de la inserción de datos. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Administrador de conexiones con Excel 1]"
+                  connectionManagerRefId="Package.ConnectionManagers[Administrador de conexiones con Excel 1]"
+                  description="La conexión de tiempo de ejecución OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de Excel">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel].Columns[mov_id]"
+                      cachedDataType="i4"
+                      cachedName="mov_id"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[mov_id]"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[mov_id]" />
+                    <inputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel].Columns[fecha]"
+                      cachedDataType="dbDate"
+                      cachedName="fecha"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[fecha]"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[fecha]" />
+                    <inputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel].Columns[sede]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="sede"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[sede]"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[sede]" />
+                    <inputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel].Columns[codigo_insumo]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="codigo_insumo"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[codigo_insumo]"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[codigo_insumo]" />
+                    <inputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel].Columns[insumo]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="insumo"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[insumo]"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[insumo]" />
+                    <inputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel].Columns[categoria]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="categoria"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[categoria]"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[categoria]" />
+                    <inputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel].Columns[nro_lote]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="nro_lote"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[nro_lote]"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[nro_lote]" />
+                    <inputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel].Columns[fecha_vencimiento]"
+                      cachedDataType="dbDate"
+                      cachedName="fecha_vencimiento"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[fecha_vencimiento]"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[fecha_vencimiento]" />
+                    <inputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel].Columns[tipo]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="tipo"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[tipo]"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[tipo]" />
+                    <inputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel].Columns[usuario_hash]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="usuario_hash"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[usuario_hash]"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[usuario_hash]" />
+                    <inputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel].Columns[cantidad]"
+                      cachedDataType="i4"
+                      cachedName="cantidad"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[cantidad]"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[cantidad]" />
+                    <inputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel].Columns[cantidad_firmada]"
+                      cachedDataType="i4"
+                      cachedName="cantidad_firmada"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[cantidad_firmada]"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[cantidad_firmada]" />
+                    <inputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel].Columns[costo_total]"
+                      cachedDataType="numeric"
+                      cachedName="costo_total"
+                      cachedPrecision="12"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[costo_total]"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[costo_total]" />
+                    <inputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel].Columns[cumple_fefo]"
+                      cachedDataType="i4"
+                      cachedName="cumple_fefo"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[cumple_fefo]"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[cumple_fefo]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[mov_id]"
+                      dataType="wstr"
+                      length="255"
+                      name="mov_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[fecha]"
+                      dataType="wstr"
+                      length="255"
+                      name="fecha" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[sede]"
+                      dataType="wstr"
+                      length="255"
+                      name="sede" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[codigo_insumo]"
+                      dataType="wstr"
+                      length="255"
+                      name="codigo_insumo" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[insumo]"
+                      dataType="wstr"
+                      length="255"
+                      name="insumo" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[categoria]"
+                      dataType="wstr"
+                      length="255"
+                      name="categoria" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[nro_lote]"
+                      dataType="wstr"
+                      length="255"
+                      name="nro_lote" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[fecha_vencimiento]"
+                      dataType="wstr"
+                      length="255"
+                      name="fecha_vencimiento" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[tipo]"
+                      dataType="wstr"
+                      length="255"
+                      name="tipo" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[usuario_hash]"
+                      dataType="wstr"
+                      length="255"
+                      name="usuario_hash" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[cantidad]"
+                      dataType="wstr"
+                      length="255"
+                      name="cantidad" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[cantidad_firmada]"
+                      dataType="wstr"
+                      length="255"
+                      name="cantidad_firmada" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[costo_total]"
+                      dataType="wstr"
+                      length="255"
+                      name="costo_total" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel].ExternalColumns[cumple_fefo]"
+                      dataType="wstr"
+                      length="255"
+                      name="cumple_fefo" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Outputs[Salida de error de destino de Excel]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de Excel"
+                  synchronousInputId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Outputs[Salida de error de destino de Excel].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Outputs[Salida de error de destino de Excel].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Outputs[Salida de error de destino de Excel].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Outputs[Salida de error de destino de Excel].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Origen de OLE DB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT 
+    f.mov_id,
+    d.fecha,
+    CAST(s.nombre AS NVARCHAR(100)) AS sede,
+    CAST(i.codigo AS NVARCHAR(20)) AS codigo_insumo,
+    CAST(i.nombre AS NVARCHAR(100)) AS insumo,
+    CAST(i.categoria AS NVARCHAR(50)) AS categoria,
+    CAST(l.nro_lote AS NVARCHAR(50)) AS nro_lote,
+    l.fecha_vencimiento,
+    CAST(f.tipo AS NVARCHAR(20)) AS tipo,
+    CAST(f.usuario_hash AS NVARCHAR(100)) AS usuario_hash,
+    f.cantidad,
+    f.cantidad_firmada,
+    f.costo_total,
+    f.cumple_fefo
+FROM dbo.Fact_Movimientos_Inventario f
+JOIN dbo.Dim_Fecha d ON f.fecha_sk = d.fecha_sk
+JOIN dbo.Dim_Sede s ON f.sede_sk = s.sede_sk
+JOIN dbo.Dim_Insumo i ON f.insumo_sk = i.insumo_sk
+JOIN dbo.Dim_Lote_Vencimiento l ON f.lote_sk = l.lote_sk;</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parámetros del comando SQL y las variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="{7FB9C9E1-7C39-4A73-9C8D-F6C969B7AD91}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[DESKTOP-L2H59RE.WEYSLAB_DWH]"
+                  description="La conexión de tiempo de ejecución OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[mov_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[mov_id]"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[mov_id]"
+                      name="mov_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[fecha]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[fecha]"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[fecha]"
+                      name="fecha"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[sede]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[sede]"
+                      length="100"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[sede]"
+                      name="sede"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[codigo_insumo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[codigo_insumo]"
+                      length="20"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[codigo_insumo]"
+                      name="codigo_insumo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[insumo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[insumo]"
+                      length="100"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[insumo]"
+                      name="insumo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[categoria]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[categoria]"
+                      length="50"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[categoria]"
+                      name="categoria"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[nro_lote]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[nro_lote]"
+                      length="50"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[nro_lote]"
+                      name="nro_lote"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[fecha_vencimiento]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[fecha_vencimiento]"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[fecha_vencimiento]"
+                      name="fecha_vencimiento"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[tipo]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[tipo]"
+                      length="20"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[tipo]"
+                      name="tipo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[usuario_hash]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[usuario_hash]"
+                      length="100"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[usuario_hash]"
+                      name="usuario_hash"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[cantidad]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[cantidad]"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[cantidad]"
+                      name="cantidad"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[cantidad_firmada]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[cantidad_firmada]"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[cantidad_firmada]"
+                      name="cantidad_firmada"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[costo_total]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[costo_total]"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[costo_total]"
+                      name="costo_total"
+                      precision="12"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[cumple_fefo]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[cumple_fefo]"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[cumple_fefo]"
+                      name="cumple_fefo"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[mov_id]"
+                      dataType="i4"
+                      name="mov_id" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[fecha]"
+                      dataType="dbDate"
+                      name="fecha" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[sede]"
+                      dataType="wstr"
+                      length="100"
+                      name="sede" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[codigo_insumo]"
+                      dataType="wstr"
+                      length="20"
+                      name="codigo_insumo" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[insumo]"
+                      dataType="wstr"
+                      length="100"
+                      name="insumo" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[categoria]"
+                      dataType="wstr"
+                      length="50"
+                      name="categoria" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[nro_lote]"
+                      dataType="wstr"
+                      length="50"
+                      name="nro_lote" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[fecha_vencimiento]"
+                      dataType="dbDate"
+                      name="fecha_vencimiento" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[tipo]"
+                      dataType="wstr"
+                      length="20"
+                      name="tipo" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[usuario_hash]"
+                      dataType="wstr"
+                      length="100"
+                      name="usuario_hash" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[cantidad]"
+                      dataType="i4"
+                      name="cantidad" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[cantidad_firmada]"
+                      dataType="i4"
+                      name="cantidad_firmada" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[costo_total]"
+                      dataType="numeric"
+                      name="costo_total"
+                      precision="12"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].ExternalColumns[cumple_fefo]"
+                      dataType="i4"
+                      name="cumple_fefo" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[mov_id]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[mov_id]"
+                      name="mov_id" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[fecha]"
+                      dataType="dbDate"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[fecha]"
+                      name="fecha" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[sede]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[sede]"
+                      name="sede" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[codigo_insumo]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[codigo_insumo]"
+                      name="codigo_insumo" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[insumo]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[insumo]"
+                      name="insumo" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[categoria]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[categoria]"
+                      name="categoria" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[nro_lote]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[nro_lote]"
+                      name="nro_lote" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[fecha_vencimiento]"
+                      dataType="dbDate"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[fecha_vencimiento]"
+                      name="fecha_vencimiento" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[tipo]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[tipo]"
+                      name="tipo" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[usuario_hash]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[usuario_hash]"
+                      name="usuario_hash" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[cantidad]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[cantidad]"
+                      name="cantidad" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[cantidad_firmada]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[cantidad_firmada]"
+                      name="cantidad_firmada" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[costo_total]"
+                      dataType="numeric"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[costo_total]"
+                      name="costo_total"
+                      precision="12"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[cumple_fefo]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[cumple_fefo]"
+                      name="cumple_fefo" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT - Exportar Fact_Movimientos.Paths[Salida de origen de OLE DB]"
+              endId="Package\DFT - Exportar Fact_Movimientos\Destino de Excel.Inputs[Entrada de destino de Excel]"
+              name="Salida de origen de OLE DB"
+              startId="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB.Outputs[Salida de origen de OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción]"
+      DTS:CreationName=""
+      DTS:DTSID="{FF90A12E-C384-4D38-A431-7DEBBC3D3FC7}"
+      DTS:From="Package\DFT - Exportar Fact_Movimientos"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción"
+      DTS:To="Package\DFT - Exportar Fact_Compras" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Esta sección CDATA contiene la información de diseño del paquete. Esta sección incluye información como, por ejemplo, las coordenadas (x,y), el ancho y el alto.-->
+<!--Si edita manualmente esta sección y comete un error, puede eliminarlo. -->
+<!--El paquete podrá cargarse normalmente, pero se perderá la información de diseño anterior y el diseñador reorganizará los elementos automáticamente en la superficie de diseño.-->
+<Objects
+  Version="8">
+  <!--Cada uno de los nodos siguientes contiene propiedades que no afectan al comportamiento en tiempo de ejecución.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="244,42"
+          Id="Package\DFT - Exportar Fact_Movimientos"
+          TopLeft="584,98" />
+        <NodeLayout
+          Size="226,42"
+          Id="Package\DFT - Exportar Fact_Compras"
+          TopLeft="582,196" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción]"
+          TopLeft="706,140">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-11,56"
+              Start="0,0"
+              End="-11,48.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,24"
+                    Point2="0,28"
+                    Point3="-4,28" />
+                  <mssgle:LineSegment
+                    End="-7,28" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-7,28"
+                    Point2="-11,28"
+                    Point3="-11,32" />
+                  <mssgle:LineSegment
+                    End="-11,48.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT - Exportar Fact_Movimientos">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="161,42"
+          Id="Package\DFT - Exportar Fact_Movimientos\Destino de Excel"
+          TopLeft="298,173" />
+        <NodeLayout
+          Size="170,42"
+          Id="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB"
+          TopLeft="290,56" />
+        <EdgeLayout
+          Id="Package\DFT - Exportar Fact_Movimientos.Paths[Salida de origen de OLE DB]"
+          TopLeft="376.75,98">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,75"
+              Start="0,0"
+              End="0,67.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,67.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Exportar Fact_Movimientos\Destino de Excel">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Exportar Fact_Movimientos\Origen de OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\DFT - Exportar Fact_Compras">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="170,42"
+          Id="Package\DFT - Exportar Fact_Compras\Origen de OLE DB"
+          TopLeft="516,55" />
+        <NodeLayout
+          Size="161,42"
+          Id="Package\DFT - Exportar Fact_Compras\Destino de Excel"
+          TopLeft="528,169" />
+        <EdgeLayout
+          Id="Package\DFT - Exportar Fact_Compras.Paths[Salida de origen de OLE DB]"
+          TopLeft="604.75,97">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,72"
+              Start="0,0"
+              End="0,64.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,64.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Exportar Fact_Compras\Origen de OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Exportar Fact_Compras\Destino de Excel">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
